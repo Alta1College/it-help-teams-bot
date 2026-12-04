@@ -1,0 +1,28 @@
+{
+  "name": "it-help-teams-bot",
+  "version": "0.1.0",
+  "description": "IT Help Teams bot: Teams chat <-> GLPI tickets (Alta-1 College)",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "main": "dist/src/index.js",
+  "scripts": {
+    "build": "tsc -p .",
+    "start": "node dist/src/index.js",
+    "test": "tsc -p . && node --test dist/test/"
+  },
+  "dependencies": {
+    "@microsoft/teams.api": "^2.2.1",
+    "@microsoft/teams.apps": "^2.2.1",
+    "@microsoft/teams.cards": "^2.2.1",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

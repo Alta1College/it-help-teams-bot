@@ -1,0 +1,44 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.31/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.31",
+  "version": "0.1.0",
+  "id": "{{CLIENT_ID}}",
+  "developer": {
+    "name": "Alta-1 College IT",
+    "websiteUrl": "https://{{GLPI_HOST}}",
+    "privacyUrl": "https://{{GLPI_HOST}}",
+    "termsOfUseUrl": "https://{{GLPI_HOST}}"
+  },
+  "name": {
+    "short": "IT Help",
+    "full": "IT Help (Alta-1 College)"
+  },
+  "description": {
+    "short": "Log and follow IT tickets from Teams.",
+    "full": "Message IT Help to log a ticket with the Alta-1 College IT team. Keep chatting to add details; replies from IT appear in the same chat."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#1F4E79",
+  "bots": [
+    {
+      "botId": "{{CLIENT_ID}}",
+      "scopes": ["personal"],
+      "supportsFiles": false,
+      "isNotificationOnly": false,
+      "commandLists": [
+        {
+          "scopes": ["personal"],
+          "commands": [
+            { "title": "new", "description": "Start a new, separate ticket" },
+            { "title": "help", "description": "What IT Help can do" }
+          ]
+        }
+      ]
+    }
+  ],
+  "permissions": ["identity", "messageTeamMembers"],
+  "validDomains": ["{{GLPI_HOST}}"]
+}

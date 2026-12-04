@@ -1,0 +1,14 @@
+services:
+  teams-bot:
+    build: .
+    image: alta1/it-help-teams-bot:0.1.0
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      # Only the reverse proxy on this host should reach it; it adds HTTPS.
+      - "127.0.0.1:3978:3978"
+    volumes:
+      - teams-bot-data:/data
+
+volumes:
+  teams-bot-data:
